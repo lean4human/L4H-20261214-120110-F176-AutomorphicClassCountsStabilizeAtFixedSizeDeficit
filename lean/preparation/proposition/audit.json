@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "空列表的积为单位元，两个生成元及其逆元都可由单字母列表表示。",
+      "clause": "rank-two-free-group",
+      "conclusion": "每个自由群元素都有列表代表，尤其有其自由约化词代表。",
+      "definitions": "FreeGroup (Fin 2) 用两个索引对应 a、b。Fin 2 × Bool 编码四个字母，true 表示基元，false 表示逆元，列表按顺序相乘。",
+      "dependencies": "依赖 Mathlib 的 FreeGroup、基元嵌入和群乘积，以及自由群的约化词表示。",
+      "hypotheses": "选定基及其逆元作为字母表，允许任意列表。",
+      "nonvacuity": "两个自由生成元都可在列表求值中取得。列表还覆盖任意有限长度的字。",
+      "quantifiers": "定义固定一个二生成元自由群，对全部有限带符号字母列表给出求值。",
+      "scope_and_credit": "逐字核对通过。excerpt 在 README.md 第 15 行有唯一匹配，lean_fragment 在 Target.lean 第 3–9 行有唯一匹配。覆盖秩、固定基、带符号字母及求值。源文第 1 页选择基 a、b，第 2 页给出四字母表。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "恒等自同构给出 x 属于其自身轨道。单位元仅映到单位元。",
+      "clause": "automorphic-conjugacy",
+      "conclusion": "集合恰为 x 的完整自同构轨道。",
+      "definitions": "群到自身的乘法等价给出全部群自同构。轨道作为群元素的集合表示。",
+      "dependencies": "依赖乘法等价的恒等、逆和复合。",
+      "hypotheses": "x、y 在同一个秩二自由群中。",
+      "nonvacuity": "每个轨道非空。复合与取逆说明落在同一轨道的两个代表给出同一集合。",
+      "quantifiers": "y 属于 x 的轨道当且仅当存在一个乘法自同构 φ 使 φ x = y。",
+      "scope_and_credit": "逐字核对通过。excerpt 在 README.md 第 15 行有唯一匹配，lean_fragment 在 Target.lean 第 11–12 行有唯一匹配。覆盖源文第 1 页的 automorphic conjugacy 定义及由它得到的等价类。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "长度为零的列表已实现全体列表的最小长度。",
+      "clause": "minimum-word-length",
+      "conclusion": "若 w 含可约消的相邻逆字母，则自身的约化代表更短并违反谓词。故满足谓词的 w 是实现轨道极小长度的自由约化词。反之，任一轨道极小词都满足谓词。",
+      "definitions": "每个元素的自由约化代表实现该元素的最短列表长度。因此轨道内所有代表列表的长度最小值等于轨道内所有元素的自由约化词长最小值。",
+      "dependencies": "依赖前两条及自由约化保值和缩短词长的性质。",
+      "hypotheses": "比较对象是完整自同构轨道的代表词。w 自身也可参与比较。",
+      "nonvacuity": "每个轨道有代表。其代表长度构成非空自然数集，因而有最小值。",
+      "quantifiers": "对每个求值落在 w 所在轨道的代表列表 v 检查 w.length ≤ v.length。",
+      "scope_and_credit": "逐字核对通过。excerpt 在 README.md 第 15 行有唯一匹配，lean_fragment 在 Target.lean 第 14–18 行有唯一匹配。覆盖源文第 1 页的极小性和第 2 页的自由约化代表。Lean 用长度比较实现相同定义。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "恒等置换、全不翻号和单位共轭元实现恒等。置换或共轭也可分别单独作用。",
+      "clause": "signed-permutations-and-inner-automorphisms",
+      "conclusion": "正规性使两子群生成的 J 恰由先作带符号基置换、后作内自同构的复合组成。代码给出 w 的完整 J 轨道。",
+      "definitions": "列表变换把生成元映到对应置换后的生成元或其逆元，并对逆字母一致地作用。随后由 g 左乘和 g 的逆右乘实现内自同构。",
+      "dependencies": "依赖字在自由群中的求值、带符号置换的自同构性及内自同构子群的正规性。",
+      "hypotheses": "带符号的基置换本身成群。内自同构子群在整个自同构群中正规。",
+      "nonvacuity": "每个环境 J 轨道包含其代表，且每种参数选择确实对应一个群自同构。",
+      "quantifiers": "存在一个基置换、一个对每个原基元选择翻号与否的函数及一个共轭元。",
+      "scope_and_credit": "逐字核对通过。excerpt 在 README.md 第 15 行有唯一匹配，lean_fragment 在 Target.lean 第 20–24 行有唯一匹配。覆盖源文第 2 页的带符号置换和第 5 页的 J 等价。代码计算的是由该作用产生的等价类。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "即使某个环境 J 轨道还含较长的元素，顶点的见证仍是极小词。单位元轨道给出单顶点。",
+      "clause": "graph-vertices",
+      "conclusion": "不同环境 J 轨道给出不同顶点，代表同一个轨道的多份列表给出同一个顶点。下一条的 Nat.card 计算这些顶点。",
+      "definitions": "将 J 等价限制到 W 的极小词后，每个等价类是一个环境 J 轨道与极小词集合的非空交。取该环境轨道作为顶点名称给出双射。",
+      "dependencies": "依赖最短列表和 J 轨道的对应，以及入选轨道的极小长度见证。图大小只依赖顶点集合。",
+      "hypotheses": "n 是 W 的极小长度，由下一条的入选条件保证。因此长度为 n 且求值落在 W 的列表已经自由约化，并恰好代表极小词。",
+      "nonvacuity": "入选轨道的极小词见证也给出一个顶点。所有顶点由有限的长度 n 列表表示。",
+      "quantifiers": "每个顶点 V 有一个长度等于 n、求值属于 W 的列表 w 作为见证，且 V 等于该列表求值的环境 J 轨道。",
+      "scope_and_credit": "逐字核对通过。excerpt 在 README.md 第 15 行有唯一匹配，lean_fragment 在 Target.lean 第 26–30 行有唯一匹配。覆盖源文第 5 页图 Γ(W) 的顶点定义。边、边标签和图型属于其他研究问题。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "n=k 时精确大小条件为零。每个入选轨道有一个极小词，从而至少有一个顶点，所以这个大小的类数为零。",
+      "clause": "exact-length-and-size-count",
+      "conclusion": "外层基数就是题面的 A_k(n)。同一轨道的多个词仅产生单个 W。计数允许不同轨道有等大小或同构的图。",
+      "definitions": "内层 Nat.card 取顶点集合的基数并与 size 作精确相等比较。外层 Nat.card 取所有入选 W 的集合的基数，其中 size 实参为 n−k。",
+      "dependencies": "依赖轨道、极小性及顶点的前三层定义。自然数减法由 k ≤ n 保证符合题面。",
+      "hypotheses": "W 必须等于某个 w 的完整自同构轨道，且 w 长度恰为 n 并满足极小谓词。max N k ≤ n 蕴含 k ≤ n。",
+      "nonvacuity": "长度为 n 的四字母列表至多有 4^n 个。两层集合均由这些列表提供有限代表，所以零计数具有通常的空集含义。",
+      "quantifiers": "对任意进入最终陈述的自然数 n、k，先筛选满足两个条件的 W，再对其集合取基数。",
+      "scope_and_credit": "逐字核对通过。excerpt 在 README.md 第 5 行有唯一匹配，lean_fragment 在 Target.lean 第 32–40 行有唯一匹配。覆盖原文第 20 页的精确大小和极小长度条件。根类大小的统一上界见第 9 页。固定 k 取 n≥k+6 后，是否纳入根类对最终计数没有影响。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "k 可为零，C 也可为零。对最小的五个非负差值，第 2 页定理 1.1 允许取 N=9、C=0。对差值五，第 14 页的构造给出从 n=9 起的下界一。",
+      "clause": "eventual-constancy",
+      "conclusion": "最终精确类数等于一个自然数 C。题面保留了原猜想的存在性断言。",
+      "definitions": "wishpool_target_prop 是闭合命题，右侧以 classesOfSize 的子类型基数表达 A_k(n)。",
+      "dependencies": "依赖前面的有限轨道计数对应。定理 1.1、尖锐性实例及有限枚举是数学背景，目标的量词和定义独立给出原问。",
+      "hypotheses": "唯一的 n 筛选条件是 max N k ≤ n。n 可取所有充分大的自然数，且 n−k 的计算有确定的非负意义。",
+      "nonvacuity": "任给 N、k，仍有无限多个 n 满足阈值。提高阈值可以有限地省略初始长度，也保留原问的最终性。",
+      "quantifiers": "先全称量化 k，再存在量化 N 和 C，之后全称量化 n。对同一 k 的所有达阈值 n 使用同一个 C。",
+      "scope_and_credit": "逐字核对通过。excerpt 在 README.md 第 5–7 行有唯一匹配，lean_fragment 在 Target.lean 第 38–40 行有唯一匹配。完整保留 Cooper 与 Rowland 第 20 页首条猜想的量词。第 20 页（5.1）为推测常数，附录 C 第 27 页列出截至词长二十的有限数据，第 21 页的权重和图型猜想各自独立。",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "c7e002bd9ee0eadbbe0b5ad84a86b4c93f21a745d69163ddba6e37f2b320de85",
+  "repository": "lean4human/L4H-20261214-120110-F176-AutomorphicClassCountsStabilizeAtFixedSizeDeficit",
+  "reviewer_operation": "site-review-9Hj5BJnBFk8x3vjrNggTuYxmjHhIY3gFDSX9FbamF7Q",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "冻结坐标为永久题号 L4H-20261214-120110-F176-AutomorphicClassCountsStabilizeAtFixedSizeDeficit，revision 1，sourceRevision 57d98eccabdb0763cbe5943bb51421146b514052。README.md 第 1、5–7、11、15 行分别保留英文标题、陈述、出处和定义，与登记及发布前业务稿吻合。登记中文的标题、陈述、出处和定义也与业务稿逐字一致，对象、量词和公式与英文一致。登记另附群论主题字段。冻结 Target.lean 与登记的 leanStatement、业务稿的 leanStatement 及发布前 Target.lean 字节相同，SHA-256 为 7f3c1992526f8f151ae2951a41ac099f7022c0b4b44b6968c88bafab56280b07，与前次回执和冻结坐标相符。七组证据覆盖所有数学陈述及定义，README 中余下的模板说明和图的边结构与该计数命题无关。\n\n固定 PDF 的 SHA-256 为 8dd9410b1d37d77f045c7d293aa634cf57e9710de7ef235684d47b48bc1f2301，与发布前回执相符。固定原文为 Bobbe Cooper 与 Eric Rowland 的 Classification of automorphic conjugacy classes in the free group on two generators，arXiv:1307.8216v2，2014 年 4 月 22 日。第 5 节第 20 页首条无编号猜想原文在合并排版换行后为“Conjecture. Fix k ≥ 0. The number of automorphic conjugacy classes of F₂ of size n − k whose minimal words have length n is constant for sufficiently large n.” 第 9 页给出根类大小只可能为 1、2、3、5，所以对每个固定差值提高阈值即可使全体类与非根类的最终计数一致。两种语言的出处及 original-conjecture 角色均正确，origin 按论文顺序署名两位作者，sourceYear 2014 与所引版本一致。DOI 10.1090/conm/633/12648 在冻结 README、登记和固定业务稿中一致，其出版商解析未独立核验。https://arxiv.org/pdf/1307.8216v2#page=20\n\n另四条登记引文逐项核对。第 1 页定义自同构共轭及极小性，第 5 页定义 J 和顶点。第 2 页定理 1.1 给出极小词长至少九时的图大小上界，并说明该上界对应 Myasnikov 与 Shpilrain 的早期猜想，Khan 先前证明了大类情形。第 14 页给出 Cooper 与 Rowland 对每个长度至少九的达到上界的构造。定理推出最小五个非负差值的最终零计数，达到上界的构造给出差值五的逐长正下界。第 20 页和附录 C 第 27 页的五类观察来自有限枚举。前次回执所列的附录页范围可精确定位到第 27 页，第 28 页为参考文献。第 22 页逐字写有“We leave these conjectures and their generalizations as open problems.” open-as-of 的日期限定为 arXiv 此版本，支持登记的 open-question 和 conjecture 标记。作者提出这个计数猜想并给出有限枚举、上界及尖锐性结果，登记归功与这些贡献相符。https://arxiv.org/pdf/1307.8216v2#page=1 https://arxiv.org/pdf/1307.8216v2#page=2 https://arxiv.org/pdf/1307.8216v2#page=5 https://arxiv.org/pdf/1307.8216v2#page=14 https://arxiv.org/pdf/1307.8216v2#page=22 https://arxiv.org/pdf/1307.8216v2#page=27\n\n本次覆盖冻结材料的文本、计算语义、引文及归功，开放状态的证据截止于所引版本。固定材料给的是目标命题与已知背景结果。Lean 编译、比较器和 PR 准入均在本次核查范围之外。",
+  "source_digest": "db33a4c89483ef57b3981b689d3cdd75054a203c262e87380e0741f6a5df5cb7",
+  "target_id": "proposition"
+}

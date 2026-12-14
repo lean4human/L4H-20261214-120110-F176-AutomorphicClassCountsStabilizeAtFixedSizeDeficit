@@ -12,19 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "open-question",
-      "state": "preparing",
-      "target_digest": "7f3c1992526f8f151ae2951a41ac099f7022c0b4b44b6968c88bafab56280b07",
-      "source": {
-        "revision": "57d98eccabdb0763cbe5943bb51421146b514052",
-        "path": "README.md",
-        "sha256": "db33a4c89483ef57b3981b689d3cdd75054a203c262e87380e0741f6a5df5cb7",
-        "authors": [
-          "Bobbe Cooper",
-          "Eric Rowland"
-        ],
-        "locator": "Section 5, Enumeration, first unnumbered Conjecture, printed and PDF page 20.",
-        "prior_credit": "Cooper and Rowland posed the conjecture and supplied finite enumerations. Their Theorem 1.1 establishes the eventual zero counts for the first five nonnegative deficits. Their sharpness example gives a class attaining the size bound at each length of at least nine."
-      },
       "reading": {
         "en": {
           "statement": "For nonnegative integers $n,k$ with $n\\ge k$, let $A_k(n)$ be the number of automorphic conjugacy classes in $F_2$ of size $n-k$ whose minimal words have length $n$. Cooper and Rowland conjecture that for every nonnegative integer $k$, there are nonnegative integers $N$ and $C$ such that for every integer $n\\ge\\max(N,k)$,\n\n$$A_k(n)=C.$$",
@@ -36,7 +23,44 @@
           "title": "二生成元自由群中大小与极小长度相差固定值的自同构共轭类计数稳定性",
           "value": "该猜想询问图大小接近上界时，精确的轨道计数是否最终稳定，进而联系自同构轨道的极小长度和对应图的顶点数。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "max N k ≤ n 保证 n−k 有通常的非负整数意义。n=k 时目标大小为零，而每个入选轨道至少有一个顶点，所以此时类数为零。空词代表单位元，其轨道极小长度为零，顶点数为一。最终阈值允许略去任意有限初段。",
+        "correspondence": {
+          "conclusion": "对所有达到阈值的 n，符合这两个条件的自同构轨道总数等于同一个 C。N 和 C 可各自依赖 k。",
+          "correspondence": "README 第 5–7、15 行的数学内容由 Target.lean 第 3–40 行的七组片段覆盖。Lean 对全体代表词取极小长度，再用与极小词集合相交的环境 J 轨道作顶点代表，两种表述的计数逐一对应。README 第 1、11 行的标题和出处及登记中的中文翻译、引文角色和归功另外核对。",
+          "definitions": "二生成元自由群以四字母表代表词求值。自同构共轭类是群自同构轨道，极小长度是全轨道的最短自由约化词长，大小是极小词按 J 等价所得的顶点数。第 1 页给出自同构共轭和极小性，第 2 页给出约化代表及带符号置换，第 5 页给出 J 和顶点。",
+          "hypotheses": "k、n、N、C 取自然数。固定 k 后选 N 和 C，n 至少为N 与 k 的较大值。计数对象同时满足轨道极小长度恰为 n 和顶点数恰为 n−k。",
+          "reviewer": "site-review-9Hj5BJnBFk8x3vjrNggTuYxmjHhIY3gFDSX9FbamF7Q",
+          "scope": "覆盖原问的所有固定非负差值和全体自同构共轭类。第 20 页的非根类语境与全体类表述等价，因为根类顶点数至多为五，固定 k 后取 n≥k+6 即可。公式（5.1）是经验常数列，第 21 页的图型、权重及奇偶猜想有各自的范围。",
+          "source_statement": "Cooper 与 Rowland，arXiv:1307.8216v2，第 5 节首条无编号 Conjecture，印刷页码与 PDF 页序均为 20。原问在固定非负 k 后，要求大小 n−k、极小词长 n 的自同构共轭类数最终为常数。"
+        },
+        "dependencies": "源文对应依赖自由群约化词的标准性质、内自同构子群的正规性、所引论文第 1–2 节的定义和第 9 页的根类大小界。Lean 目标导入 Mathlib 并定义所用谓词和集合。本次核查为静态语义及文本字节核对。",
+        "domains": "Fin 2 是二元基索引，Bool 给出正负号，代表词是有限列表。群、自同构轨道、顶点以及轨道集合的类型和层次与题面一致，所有长度和计数均为自然数。",
+        "evidence": {
+          "audit_sha256": "dd63ce1126a2eff3772e9c5cfa0732cc02f21a40feeb0c00c9e136584a590e5d",
+          "owner_pull_request": 1,
+          "proposal_sha256": "c7e002bd9ee0eadbbe0b5ad84a86b4c93f21a745d69163ddba6e37f2b320de85"
+        },
+        "nonvacuity": "任取有限阈值后仍有无限多个 n 要检查。每个入选轨道和每个顶点都有长度为 n 的四字母列表代表，二者各至多有 4^n 个。Nat.card 的两个用法都计算有限集合的实际基数。",
+        "preparer": "site-publication-57d98eccabdb0763cbe5943bb51421146b514052",
+        "reviewer": "site-review-9Hj5BJnBFk8x3vjrNggTuYxmjHhIY3gFDSX9FbamF7Q",
+        "source_sha256": "db33a4c89483ef57b3981b689d3cdd75054a203c262e87380e0741f6a5df5cb7",
+        "target_digest": "7f3c1992526f8f151ae2951a41ac099f7022c0b4b44b6968c88bafab56280b07"
+      },
+      "source": {
+        "authors": [
+          "Bobbe Cooper",
+          "Eric Rowland"
+        ],
+        "locator": "Section 5, Enumeration, first unnumbered Conjecture, printed and PDF page 20.",
+        "path": "README.md",
+        "prior_credit": "Cooper and Rowland posed the conjecture and supplied finite enumerations. Their Theorem 1.1 establishes the eventual zero counts for the first five nonnegative deficits. Their sharpness example gives a class attaining the size bound at each length of at least nine.",
+        "revision": "57d98eccabdb0763cbe5943bb51421146b514052",
+        "sha256": "db33a4c89483ef57b3981b689d3cdd75054a203c262e87380e0741f6a5df5cb7"
+      },
+      "state": "ready",
+      "target_digest": "7f3c1992526f8f151ae2951a41ac099f7022c0b4b44b6968c88bafab56280b07"
     }
   }
 }
